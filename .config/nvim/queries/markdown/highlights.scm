@@ -133,21 +133,27 @@
 
 ; Headers
 ((atx_h1_marker) @markup.heading.1
+  (#trim! @markup.heading.1 1 1 1 1)
   (#set! conceal "󰉫"))
 
 ((atx_h2_marker) @markup.heading.2
+  (#trim! @markup.heading.2 1 1 1 1)
   (#set! conceal "󰉬"))
 
 ((atx_h3_marker) @markup.heading.3
+  (#trim! @markup.heading.3 1 1 1 1)
   (#set! conceal "󰉭"))
 
 ((atx_h4_marker) @markup.heading.4
+  (#trim! @markup.heading.4 1 1 1 1)
   (#set! conceal "󰉮"))
 
 ((atx_h5_marker) @markup.heading.5
+  (#trim! @markup.heading.5 1 1 1 1)
   (#set! conceal "󰉯"))
 
 ((atx_h6_marker) @markup.heading.6
+  (#trim! @markup.heading.6 1 1 1 1)
   (#set! conceal "󰉰"))
 
 ; Ease fenced code block conceals a bit
