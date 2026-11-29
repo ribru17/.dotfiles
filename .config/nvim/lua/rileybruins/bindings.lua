@@ -31,6 +31,11 @@ map('n', '<S-Tab>', '<<', indent_opts)
 map('n', '<leader>sj', ']s', { desc = 'Move to next misspelling' })
 map('n', '<leader>sk', '[s', { desc = 'Move to previous misspelling' })
 
+vim.keymap.set('n', 'Q', function()
+  local reg = vim.fn.reg_recorded()
+  return reg ~= '' and ('@' .. reg) or ''
+end, { expr = true, desc = 'Replay last recorded macro' })
+
 map('n', '<CR>', function()
   local n = vim.v.count1
   local current_line = vim.api.nvim_win_get_cursor(0)[1]
@@ -423,7 +428,10 @@ end, { desc = 'Format changed lines' })
 
 create_command('ClearSem', function()
   for _, client in ipairs(vim.lsp.get_clients()) do
-    vim.lsp.semantic_tokens.stop(vim.api.nvim_get_current_buf(), client.id)
+    vim.lsp.semantic_tokens.enable(
+      false,
+      { bufnr = vim.api.nvim_get_current_buf(), client_id = client.id }
+    )
   end
 end, { desc = 'Clear LSP semantic highlights' })
 
