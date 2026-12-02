@@ -395,7 +395,6 @@ return {
       }
 
       vim.lsp.enable {
-        'basedpyright',
         'bashls',
         'biome',
         'clangd',
@@ -414,6 +413,7 @@ return {
         'taplo',
         'ts_query_ls',
         'tsc',
+        'ty',
         'yamlls',
         'zls',
       }

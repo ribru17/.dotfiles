@@ -44,7 +44,6 @@ in
     [
       (spotify.override { deviceScaleFactor = 1.5; })
       R
-      basedpyright
       bash-language-server
       bat
       biome
@@ -74,6 +73,7 @@ in
       haskell-language-server
       htop
       jujutsu
+      kdePackages.ark
       lua
       lua-language-server
       man-pages
@@ -85,7 +85,6 @@ in
       openconnect
       openssl
       p7zip
-      kdePackages.ark
       pkg-config
       pnpm
       prettierd
@@ -99,6 +98,7 @@ in
       stylua
       taplo
       tree-sitter
+      ty
       typescript
       unzip
       vscode-langservers-extracted
